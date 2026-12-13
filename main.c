@@ -31,15 +31,38 @@ int getInt(void)
         }
     }
 }
+int continueGame (void){
+
+    int number;
+    printf("Do you want to play again?\n");
+    printf("1.Yes!\n");
+    printf("2.No\n");
+    do
+    {
+        printf("Please Enter 1 or 2:");
+        number = getInt();
+    }while (number != 1 && number != 2 );
+    if (number == 1)
+    {
+        printf("You want to play again!\n\n");
+    }
+    else
+    {
+        printf("\nWe hope you enjoyed the game.\n");
+    }
+    return number;
+}
+
 int main (void)
 {
     time_t t = time(NULL);
     srand(t);
-    int randomNumber = rand()% 100 + 1;
+    int randomNumber;
     int guessCounter = 0;
     int userNumber;
     int status = 1;
     printf("Hello Gamer!You have to guess a number from 1 to 100. 1 and 100 are also included.\n");
+    randomNumber = rand()% 100 + 1;
     do
     {
         printf("Enter your guess:");
@@ -54,15 +77,23 @@ int main (void)
             {
                 printf("Too Low!\n");
             }
+            guessCounter += 1;
+
         }
         else
         {
             printf("Congratulations! You successfully guessed the number.\n");
-            status += 1;
+            guessCounter += 1;
+            printf("You managed to guess it in %d attempts.\n\n", guessCounter);
+            status = continueGame ();
+            guessCounter = 0;
+            randomNumber = rand()% 100 + 1;
         }
-        guessCounter += 1;
+
+
         }while (status == 1);
-        printf("You managed to guess it in %d attempts.\n", guessCounter);
+
+
     return 0;
 }
 
