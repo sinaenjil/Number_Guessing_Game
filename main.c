@@ -37,6 +37,7 @@ int main()
     int endGame = 1; //All time "0" is End and "1" is Continue.
     int menuchoice;//User choice in menu
     int helpPagechoice;
+    srand(time(NULL));
     printf ("Welcome to Number Guessing Game!We hope you enjoy the game.\n\n");
 
     while (endGame != 0)
@@ -65,11 +66,9 @@ int main()
             }while (modechoice <1 || modechoice > 2);
             while (modechoice == 1)
             {
-                int userguess;
+                int userguess = 0;
                 int randomnumber;
                 int counter = 0;
-                time_t t = time(NULL);
-                srand (t);
                 randomnumber = rand()%100 + 1;
                 printf("\n## Lets Play Easy Mode (Range :1-100 & Without limitations)\n\n");
                 while (userguess != randomnumber)
@@ -124,10 +123,8 @@ int main()
                 int userguess;
                 int randomnumber;
                 int counter = 0;
-                time_t t = time(NULL);
-                srand (t);
                 randomnumber = rand()%250 + 1;
-                printf("\n## Lets Play Hard Mode (Range :1-200 & Without limitations)\n\n");
+                printf("\n## Lets Play Hard Mode (Range :1-250 & Without limitations)\n\n");
                 while (userguess != randomnumber)
                 {
                     printf("Enter your guess:");
